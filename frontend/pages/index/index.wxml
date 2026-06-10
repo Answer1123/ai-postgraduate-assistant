@@ -1,0 +1,61 @@
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <view class="welcome-section">
+      <text class="welcome-title" wx:if="{{loggedIn}}">欢迎回来，{{nickname}}</text>
+      <text class="welcome-title" wx:else>AI考研备考助手</text>
+      <text class="welcome-desc" wx:if="{{!loggedIn}}">登录后开始错题诊断与个性化刷题</text>
+      <text class="welcome-desc" wx:else>继续你的考研备考之旅</text>
+      <button wx:if="{{!loggedIn}}" class="login-tip-btn" bindtap="goToLogin">立即登录</button>
+    </view>
+
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-num">{{stats.errorCount}}</text>
+        <text class="stat-label">错题数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.paperCount}}</text>
+        <text class="stat-label">试卷数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.answerCount}}</text>
+        <text class="stat-label">答题数</text>
+      </view>
+    </view>
+
+    <view class="action-list">
+      <view class="action-card" data-page="errorQuestion" bindtap="goTo">
+        <text class="action-icon">📝</text>
+        <view class="action-info">
+          <text class="action-name">错题管理</text>
+          <text class="action-desc">录入与查看错题</text>
+        </view>
+        <text class="action-arrow">›</text>
+      </view>
+      <view class="action-card" data-page="diagnosis" bindtap="goTo">
+        <text class="action-icon">🔍</text>
+        <view class="action-info">
+          <text class="action-name">AI 诊断</text>
+          <text class="action-desc">智能分析薄弱知识点</text>
+        </view>
+        <text class="action-arrow">›</text>
+      </view>
+      <view class="action-card" data-page="examPaper" bindtap="goTo">
+        <text class="action-icon">📄</text>
+        <view class="action-info">
+          <text class="action-name">试题生成</text>
+          <text class="action-desc">个性化考研试题</text>
+        </view>
+        <text class="action-arrow">›</text>
+      </view>
+      <view class="action-card" data-page="answerRecord" bindtap="goTo">
+        <text class="action-icon">✅</text>
+        <view class="action-info">
+          <text class="action-name">答题记录</text>
+          <text class="action-desc">查看批改结果</text>
+        </view>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

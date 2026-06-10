@@ -1,0 +1,261 @@
+.container {
+  min-height: 100vh;
+  padding: 30rpx;
+  box-sizing: border-box;
+  background-color: #f5f7fa;
+}
+
+.subject-picker {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.subject-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.subject-box {
+  font-size: 28rpx;
+  color: #1a73e8;
+  font-weight: bold;
+  padding: 8rpx 20rpx;
+  background: #e8f0fe;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: #1a73e8;
+}
+
+.action-card {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.action-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.action-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.diagnose-btn {
+  width: 60%;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  background-color: #fff;
+  color: #667eea;
+  font-weight: bold;
+}
+
+.result-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.result-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.result-time {
+  font-size: 24rpx;
+  color: #bbb;
+}
+
+.weak-section {
+  margin-bottom: 24rpx;
+}
+
+.section-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: 8rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  margin: 6rpx;
+}
+
+.analysis-section {
+  border-top: 2rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.analysis-text {
+  font-size: 26rpx;
+  color: #444;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.list-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #bbb;
+}
+
+.history-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.history-time {
+  font-size: 24rpx;
+  color: #bbb;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.history-points {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===== 历史详情弹窗 ===== */
+.detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.detail-box {
+  background: #fff;
+  border-radius: 20rpx;
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.detail-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.detail-time {
+  font-size: 24rpx;
+  color: #bbb;
+}
+
+.detail-weak {
+  background: #e8f0fe;
+  border-radius: 10rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: #1a73e8;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.detail-tags {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.detail-analysis {
+  max-height: 500rpx;
+  overflow-y: auto;
+  margin-bottom: 20rpx;
+}
+
+.detail-close {
+  width: 100%;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #f5f5f5;
+  color: #666;
+}

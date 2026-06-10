@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 学科选择 -->
+  <view class="subject-picker">
+    <text class="subject-label">选择诊断学科</text>
+    <picker bindchange="onSubjectChange" value="{{subjectIndex}}" range="{{subjects}}">
+      <view class="subject-box">{{subjects[subjectIndex]}} <text class="arrow">▾</text></view>
+    </picker>
+  </view>
+
+  <!-- 诊断按钮 -->
+  <view class="action-card">
+    <text class="action-title">{{subjects[subjectIndex]}}学科诊断</text>
+    <text class="action-desc">基于所选学科的错题进行AI智能分析</text>
+    <button class="diagnose-btn" bindtap="startDiagnose" loading="{{loading}}" disabled="{{loading}}">
+      {{loading ? '诊断中...' : '一键开始诊断'}}
+    </button>
+  </view>
+
+  <!-- 诊断结果 -->
+  <view class="result-section" wx:if="{{result}}">
+    <view class="result-header">
+      <text class="result-title">诊断结果 - {{result.subject || subjects[subjectIndex]}}</text>
+      <text class="result-time">{{result.createTime}}</text>
+    </view>
+
+    <!-- 薄弱知识点 -->
+    <view class="weak-section">
+      <text class="section-label">🎯 薄弱知识点</text>
+      <view class="tag-list">
+        <text wx:for="{{result.weakList}}" wx:key="index" class="tag">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 详细分析（支持 Markdown 渲染） -->
+    <view class="analysis-section" wx:if="{{analysisHtml}}">
+      <text class="section-label">📄 详细分析</text>
+      <rich-text nodes="{{analysisHtml}}"></rich-text>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="list-title">历史诊断记录</view>
+  <view wx:if="{{history.length === 0}}" class="empty">
+    <text class="empty-text">暂无诊断记录</text>
+  </view>
+  <view wx:for="{{history}}" wx:key="id" class="history-card" data-index="{{index}}" bindtap="viewHistory">
+    <view class="history-header">
+      <text class="history-time">{{item.createTime}}</text>
+    </view>
+    <view class="history-points">{{item.weakPoints}}</view>
+  </view>
+
+  <!-- 历史记录详情弹窗 -->
+  <view wx:if="{{historyDetail}}" class="detail-overlay" bindtap="closeHistoryDetail">
+    <view class="detail-box" catchtap="">
+      <view class="detail-header">
+        <text class="detail-title">📋 诊断详情</text>
+        <text class="detail-time">{{historyDetail.createTime}}</text>
+      </view>
+      <view class="detail-weak">
+        <text class="detail-label">薄弱知识点：</text>
+        <text class="detail-tags">{{historyDetail.weakPoints}}</text>
+      </view>
+      <scroll-view class="detail-analysis" scroll-y>
+        <rich-text nodes="{{historyDetailHtml}}"></rich-text>
+      </scroll-view>
+      <button class="detail-close" bindtap="closeHistoryDetail">关闭</button>
+    </view>
+  </view>
+</view>

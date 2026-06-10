@@ -1,0 +1,56 @@
+.container { min-height: 100vh; padding: 24rpx; box-sizing: border-box; background-color: #f5f7fa; }
+
+.paper-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20rpx; padding: 40rpx 30rpx; margin-bottom: 24rpx; text-align: center;
+}
+.paper-title { font-size: 34rpx; font-weight: bold; color: #fff; display: block; }
+
+.question-card {
+  background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.q-type-tag { display: inline-block; padding: 4rpx 16rpx; border-radius: 20rpx; font-size: 22rpx; margin-bottom: 10rpx; }
+.type-choice { background: #e8f0fe; color: #1a73e8; }
+.type-fill { background: #fef3e8; color: #e67e22; }
+.type-essay { background: #e8f8e8; color: #27ae60; }
+
+.q-number { font-size: 24rpx; color: #999; margin-bottom: 10rpx; }
+.q-content { font-size: 28rpx; color: #333; line-height: 1.7; white-space: pre-wrap; margin-bottom: 16rpx; }
+
+/* radio 选项 */
+.radio-group { display: flex; flex-direction: column; gap: 12rpx; margin-bottom: 16rpx; }
+
+.radio-label {
+  display: flex; align-items: center; gap: 12rpx;
+  padding: 16rpx 20rpx; border: 2rpx solid #e0e0e0; border-radius: 10rpx;
+  background: #fafbfc; font-size: 26rpx;
+}
+.radio-label.correct { border-color: #07c160; background: #e8f8e8; }
+.radio-label.wrong { border-color: #e74c3c; background: #fde8e8; }
+
+.radio-text { flex: 1; }
+
+/* 填空题/解答题输入框 */
+.text-area { margin-bottom: 16rpx; }
+.text-input {
+  width: 100%; min-height: 120rpx; padding: 16rpx;
+  border: 2rpx solid #e0e0e0; border-radius: 10rpx; font-size: 26rpx; box-sizing: border-box;
+}
+.text-input[disabled] { background: #f5f5f5; color: #999; }
+
+/* 批改结果 */
+.result { padding: 12rpx 16rpx; border-radius: 8rpx; font-size: 26rpx; font-weight: bold; }
+.result-correct { background: #e8f8e8; color: #07c160; }
+.result-wrong { background: #fde8e8; color: #e74c3c; }
+.result-ref { background: #fef8e8; color: #e67e22; font-weight: normal; }
+.hint { font-size: 22rpx; color: #999; display: block; margin-top: 4rpx; }
+
+.submit-btn { width: 100%; height: 80rpx; display:flex;align-items:center;justify-content:center; border-radius: 12rpx; font-size: 30rpx; background-color: #1a73e8; margin-bottom: 30rpx; }
+
+.summary {
+  background: #fff; border-radius: 16rpx; padding: 24rpx; text-align: center; margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+.summary-text { font-size: 28rpx; color: #333; }

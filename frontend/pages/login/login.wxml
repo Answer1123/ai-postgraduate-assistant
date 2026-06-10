@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="logo">
+    <text class="logo-icon">AI</text>
+    <text class="logo-title">AI考研备考助手</text>
+    <text class="logo-desc">错题诊断 · 智能出题 · 高效备考</text>
+  </view>
+  <button class="login-btn" type="primary" bindtap="handleLogin">
+    一键登录
+  </button>
+  <text class="login-tip">首次登录将自动创建账号</text>
+</view>

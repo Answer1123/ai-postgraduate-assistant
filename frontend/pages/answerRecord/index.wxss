@@ -1,0 +1,88 @@
+.container {
+  min-height: 100vh;
+  padding: 30rpx;
+  box-sizing: border-box;
+  background-color: #f5f7fa;
+}
+
+.list-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #bbb;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.card-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.card-score {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.card-score.pass {
+  color: #07c160;
+}
+
+.card-score.fail {
+  color: #e74c3c;
+}
+
+.card-remark {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+.card-stats {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+}
+
+.stat-correct { color: #07c160; font-weight: bold; }
+.stat-wrong { color: #e74c3c; font-weight: bold; }
+.stat-ref { color: #e67e22; font-weight: bold; }
+
+.card-delete {
+  text-align: right;
+  font-size: 26rpx;
+  color: #e74c3c;
+  padding: 10rpx 0 0;
+  border-top: 2rpx solid #f0f0f0;
+  margin-top: 12rpx;
+}
+
+.card-time {
+  font-size: 24rpx;
+  color: #bbb;
+}

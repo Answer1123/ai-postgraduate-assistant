@@ -1,0 +1,118 @@
+<view class="page">
+  <!-- ===== 录入区域 ===== -->
+  <view class="section-card">
+    <view class="section-title">📸 错题录入</view>
+
+    <!-- 图片选择 -->
+    <view class="image-upload {{imagePath ? 'has-image' : ''}}" bindtap="chooseImage">
+      <image wx:if="{{imagePath}}" src="{{imagePath}}" mode="aspectFill" class="preview-img"></image>
+      <view wx:else class="upload-placeholder">
+        <text class="upload-icon">+</text>
+        <text class="upload-text">拍照或选择图片</text>
+      </view>
+    </view>
+
+    <!-- 学科 & 题型 -->
+    <view class="form-row">
+      <view class="form-half">
+        <text class="form-label">学科</text>
+        <picker bindchange="onSubjectChange" value="{{subjectIndex}}" range="{{subjects}}">
+          <view class="picker-box">{{subjects[subjectIndex]}} <text class="arrow">▾</text></view>
+        </picker>
+      </view>
+      <view class="form-half">
+        <text class="form-label">题型</text>
+        <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{questionTypes}}">
+          <view class="picker-box">{{questionTypes[typeIndex]}} <text class="arrow">▾</text></view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- AI 识别按钮 -->
+    <button class="extract-btn" bindtap="startExtract" loading="{{extracting}}" disabled="{{extracting || !imagePath}}">
+      {{extracting ? 'AI识别中...' : '🚀 AI 识别提取'}}
+    </button>
+
+    <!-- ===== AI 提取结果 ===== -->
+    <view wx:if="{{extracted}}" class="extract-section">
+
+      <!-- 材料部分（可选） -->
+      <view wx:if="{{material}}" class="edit-block">
+        <view class="block-label">📖 材料（可选）</view>
+        <textarea class="edit-textarea" value="{{material}}" bindinput="onMaterialInput" maxlength="-1" />
+      </view>
+
+      <!-- 逐题展示 -->
+      <view wx:for="{{questions}}" wx:key="index" class="question-card">
+        <!-- 题目标题 -->
+        <view class="q-header">
+          <text class="q-title">✏️ 题目{{item.index}}</text>
+          <view class="q-status {{item.selected ? 'saved' : ''}}">
+            {{item.selected ? '待保存' : '已保存 ✓'}}
+          </view>
+        </view>
+
+        <!-- 题目内容编辑 -->
+        <textarea class="q-content {{item.selected ? '' : 'dimmed'}}"
+          value="{{item.content}}" bindinput="onQuestionInput"
+          data-index="{{index}}" maxlength="-1" placeholder="题目内容" />
+
+        <!-- 错选 / 正确答案（每道题独立） -->
+        <view class="q-answers">
+          <view class="q-answer-half">
+            <text class="q-answer-label">错选什么</text>
+            <input class="q-answer-input" placeholder="选错的选项（可选）"
+              value="{{item.wrongAnswer}}" bindinput="onWrongAnswerInput" data-index="{{index}}" />
+          </view>
+          <view class="q-answer-half">
+            <text class="q-answer-label">正确答案</text>
+            <input class="q-answer-input" placeholder="正确答案（可选）"
+              value="{{item.correctAnswer}}" bindinput="onCorrectAnswerInput" data-index="{{index}}" />
+          </view>
+        </view>
+
+        <!-- 保存按钮（每题独立） -->
+        <button wx:if="{{item.selected}}" class="save-one-btn" bindtap="saveQuestion" data-index="{{index}}">
+          保存题目{{item.index}}
+        </button>
+      </view>
+
+      <!-- 做错思路（全局） -->
+      <view class="remark-block">
+        <text class="form-label">💡 做错思路（供后续诊断参考）</text>
+        <textarea class="remark-input" placeholder="为什么做错了？是知识点不熟、计算错误还是思路问题？" value="{{remark}}" bindinput="onRemarkInput" maxlength="-1"></textarea>
+      </view>
+
+      <!-- 重录按钮 -->
+      <button class="reset-btn" bindtap="resetForm">🔄 重新拍照录入</button>
+    </view>
+  </view>
+
+  <!-- ===== 错题列表 ===== -->
+  <view class="list-section">
+    <view class="list-header">
+      <text class="list-title">📋 我的错题 ({{list.length}})</text>
+    </view>
+
+    <view wx:if="{{list.length === 0}}" class="empty">
+      <text class="empty-text">暂无错题，快去录入吧</text>
+    </view>
+
+    <view wx:for="{{list}}" wx:key="id" class="card">
+      <view class="card-tags">
+        <text class="tag tag-subject">{{item.subject || '未分类'}}</text>
+        <text class="tag tag-type">{{item.questionType || '未分类'}}</text>
+      </view>
+      <view class="card-content">{{item.content}}</view>
+      <view class="card-detail" wx:if="{{item.wrongAnswer || item.correctAnswer}}">
+        <text wx:if="{{item.wrongAnswer}}" class="detail-wrong">错选：{{item.wrongAnswer}}</text>
+        <text wx:if="{{item.correctAnswer}}" class="detail-correct">✓ 答案：{{item.correctAnswer}}</text>
+      </view>
+      <view class="card-remark" wx:if="{{item.remark}}">💬 {{item.remark}}</view>
+      <view class="card-footer">
+        <text class="card-time">{{item.createTime}}</text>
+        <text class="card-delete" data-id="{{item.id}}" bindtap="deleteQuestion">删除</text>
+      </view>
+    </view>
+  </view>
+</view>

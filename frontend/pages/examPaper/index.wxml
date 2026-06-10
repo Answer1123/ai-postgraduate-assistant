@@ -1,0 +1,47 @@
+<view class="container">
+  <!-- 学科选择 -->
+  <view class="subject-picker">
+    <text class="subject-label">学科</text>
+    <picker bindchange="onSubjectChange" value="{{subjectIndex}}" range="{{subjects}}">
+      <view class="subject-box">{{subjects[subjectIndex]}} <text class="arrow">▾</text></view>
+    </picker>
+  </view>
+
+  <!-- 题型配置 -->
+  <view class="config-card">
+    <text class="config-title">选择需要生成的题型</text>
+    <view class="type-list">
+      <view wx:for="{{typeConfigs}}" wx:key="index" class="type-item">
+        <view class="type-check" bindtap="toggleType" data-index="{{index}}">
+          <text class="check-box {{item.checked ? 'checked' : ''}}">{{item.checked ? '☑' : '☐'}}</text>
+          <text class="type-name">{{item.name}}</text>
+        </view>
+        <view wx:if="{{item.checked}}" class="type-stepper">
+          <text class="step-btn" bindtap="decreaseCount" data-index="{{index}}">−</text>
+          <text class="step-num">{{item.count}}</text>
+          <text class="step-btn" bindtap="increaseCount" data-index="{{index}}">+</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button class="generate-btn" bindtap="generatePaper" loading="{{generating}}" disabled="{{generating}}">
+    {{generating ? 'AI出题中...' : '🚀 生成试题'}}
+  </button>
+
+  <!-- ===== 列表 ===== -->
+  <view class="list-section">
+    <view class="list-title">📋 我的试题</view>
+    <view wx:if="{{list.length === 0}}" class="empty">
+      <text class="empty-text">暂无试题，点击上方按钮生成</text>
+    </view>
+    <view wx:for="{{list}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="viewPaper">
+      <view class="card-header">
+        <text class="card-title">{{item.title || '考研试题'}}</text>
+        <text class="card-time">{{item.createTime}}</text>
+      </view>
+      <view class="card-preview">{{item.content.slice(0, 80)}}...</view>
+    </view>
+  </view>
+</view>

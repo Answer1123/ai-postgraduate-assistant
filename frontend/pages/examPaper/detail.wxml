@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="paper-header">
+    <text class="paper-title">{{paperTitle}}</text>
+  </view>
+
+  <view wx:for="{{questions}}" wx:key="number" class="question-card" wx:for-item="q">
+    <view class="q-type-tag type-{{q.typeClass}}">{{q.type}}</view>
+    <view class="q-number">第{{q.number}}题</view>
+    <view class="q-content">{{q.content}}</view>
+
+    <!-- 选择题：radio-group -->
+    <view wx:if="{{q.type == '选择题' && q.options.length > 0}}">
+      <radio-group class="radio-group" bindchange="onRadioChange" data-qidx="{{index}}">
+        <label wx:for="{{q.options}}" wx:key="*this" wx:for-item="opt" wx:for-index="optIdx"
+          class="radio-label {{q.labels[optIdx]}}">
+          <radio value="{{opt}}" color="#07c160" disabled="{{submitted}}" />
+          <text class="radio-text">{{opt}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 填空题/解答题 -->
+    <view wx:if="{{q.type != '选择题'}}" class="text-area">
+      <textarea class="text-input" placeholder="请输入你的答案..."
+        value="{{q.userAnswer}}" bindinput="onTextInput" data-index="{{index}}"
+        disabled="{{submitted}}" />
+    </view>
+
+    <!-- 批改结果 -->
+    <view wx:if="{{q.result == 'correct'}}" class="result result-correct">回答正确</view>
+    <view wx:if="{{q.result == 'wrong'}}" class="result result-wrong">回答错误，正确答案：{{q.answer}}</view>
+    <view wx:if="{{q.result == '参考'}}" class="result result-ref">
+      参考答案：{{q.answer}}
+      <text class="hint">（请自行比对，解答题无标准判定）</text>
+    </view>
+  </view>
+
+  <button wx:if="{{!submitted}}" class="submit-btn" type="primary" bindtap="submitAll">
+    提交所有答案
+  </button>
+
+  <view wx:if="{{submitted}}" class="summary">
+    <text class="summary-text">
+      {{correctCount}} 正确 / {{wrongCount}} 错误 / {{refCount}} 需自检
+    </text>
+  </view>
+</view>

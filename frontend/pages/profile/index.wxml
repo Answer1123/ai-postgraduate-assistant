@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="profile-header">
+    <view class="avatar-wrapper" bindtap="editAvatar">
+      <image class="avatar" src="{{avatar}}"></image>
+    </view>
+    <view class="nickname-row" bindtap="editNickname">
+      <text class="nickname">{{nickname}}</text>
+      <text class="nickname-edit-icon">✎</text>
+    </view>
+  </view>
+
+  <view class="menu-group">
+    <view class="menu-item" bindtap="goToErrorQuestion">
+      <text class="menu-icon">📝</text>
+      <text class="menu-label">我的错题</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToDiagnosis">
+      <text class="menu-icon">🔍</text>
+      <text class="menu-label">诊断历史</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToExamPaper">
+      <text class="menu-icon">📄</text>
+      <text class="menu-label">我的试题</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToAnswerRecord">
+      <text class="menu-icon">✅</text>
+      <text class="menu-label">答题报告</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+</view>

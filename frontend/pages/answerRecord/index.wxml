@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="list-title">答题记录</view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <text class="empty-text">暂无答题记录</text>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="card-label">试卷：{{item.paperId}}</text>
+        <text class="card-score {{item.scoreLabel}}">{{item.score}}分</text>
+      </view>
+      <view class="card-stats" wx:if="{{item.correctCount > 0 || item.wrongCount > 0}}">
+        <text class="stat-correct">{{item.correctCount}} 正确</text>
+        <text class="stat-wrong">{{item.wrongCount}} 错误</text>
+        <text wx:if="{{item.refCount > 0}}" class="stat-ref">{{item.refCount}} 自检</text>
+      </view>
+      <view class="card-time">{{item.createTime}}</view>
+    </view>
+    <view class="card-delete" bindtap="deleteRecord" data-id="{{item.id}}">删除</view>
+  </view>
+</view>

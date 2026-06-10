@@ -1,0 +1,403 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+  background-color: #f5f7fa;
+}
+
+/* ===== 卡片 ===== */
+.section-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+/* ===== 图片上传 ===== */
+.image-upload {
+  width: 100%;
+  height: 320rpx;
+  border: 4rpx dashed #d0d5dd;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  background: #fafbfc;
+}
+
+.image-upload.has-image {
+  border-style: solid;
+  border-color: #1a73e8;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upload-icon {
+  font-size: 60rpx;
+  color: #1a73e8;
+  margin-bottom: 12rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ===== 表单 ===== */
+.form-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-half {
+  flex: 1;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 68rpx;
+  line-height: 68rpx;
+  padding: 0 20rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.picker-box {
+  width: 100%;
+  height: 68rpx;
+  line-height: 68rpx;
+  padding: 0 20rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow {
+  color: #bbb;
+  font-size: 24rpx;
+}
+
+/* ===== AI 识别按钮 ===== */
+.extract-btn {
+  width: 100%;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  margin-top: 10rpx;
+}
+
+.extract-btn[disabled] {
+  opacity: 0.5;
+}
+
+/* ===== 逐题卡片 ===== */
+.extract-section {
+  margin-top: 24rpx;
+  border-top: 2rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.edit-block {
+  background: #f8f9fb;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.block-label {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #1a73e8;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.edit-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 16rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.remark-input {
+  width: 100%;
+  min-height: 140rpx;
+  padding: 20rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  margin-top: 10rpx;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+.question-card {
+  background: #f8f9fb;
+  border-radius: 14rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  border: 2rpx solid #eef0f4;
+}
+
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.q-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1a73e8;
+}
+
+.q-status {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  background: #fff3cd;
+  color: #856404;
+}
+
+.q-status.saved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.q-content {
+  width: 100%;
+  min-height: 100rpx;
+  padding: 14rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  background: #fff;
+  box-sizing: border-box;
+  margin-bottom: 12rpx;
+}
+
+.q-content.dimmed {
+  opacity: 0.4;
+}
+
+.q-answers {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.q-answer-half {
+  flex: 1;
+}
+
+.q-answer-label {
+  font-size: 24rpx;
+  color: #888;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.q-answer-input {
+  width: 100%;
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 16rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.save-one-btn {
+  width: 100%;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background-color: #07c160;
+  color: #fff;
+}
+
+.remark-block {
+  margin-top: 16rpx;
+}
+
+.reset-btn {
+  width: 100%;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background: #f5f5f5;
+  color: #666;
+  border: 2rpx solid #ddd;
+  margin-top: 10rpx;
+}
+
+/* ===== 列表 ===== */
+.list-section {
+  margin-top: 10rpx;
+}
+
+.list-header {
+  margin-bottom: 16rpx;
+}
+
+.list-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.empty {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #bbb;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.tag {
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.tag-subject {
+  background: #e8f0fe;
+  color: #1a73e8;
+}
+
+.tag-type {
+  background: #fef3e8;
+  color: #e67e22;
+}
+
+.card-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+  white-space: pre-wrap;
+}
+
+.card-detail {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 8rpx;
+}
+
+.detail-wrong {
+  font-size: 24rpx;
+  color: #e74c3c;
+}
+
+.detail-correct {
+  font-size: 24rpx;
+  color: #07c160;
+}
+
+.card-remark {
+  font-size: 24rpx;
+  color: #8e44ad;
+  background: #f5f0ff;
+  padding: 12rpx;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-time {
+  font-size: 24rpx;
+  color: #bbb;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.card-img-btn {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.card-delete {
+  font-size: 26rpx;
+  color: #e74c3c;
+  padding: 8rpx;
+}
