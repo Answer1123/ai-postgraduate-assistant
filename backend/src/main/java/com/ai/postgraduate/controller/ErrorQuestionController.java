@@ -42,8 +42,15 @@ public class ErrorQuestionController {
             return Result.error("请选择图片");
         }
         try {
-            // 使用 user.dir 绝对路径，避免 Tomcat 临时目录问题
-            String baseDir = System.getProperty("user.dir");
+            // 使用相对于项目的固定路径，确保无论从哪里启动都指向正确位置
+            String baseDir = new File(System.getProperty("user.dir")).getAbsolutePath();
+            // 如果不在 backend 目录下，尝试找到正确的目录
+            if (!baseDir.endsWith("backend")) {
+                File backendDir = new File(baseDir, "Code/backend");
+                if (backendDir.exists()) {
+                    baseDir = backendDir.getAbsolutePath();
+                }
+            }
             File imgDir = new File(baseDir, "uploads/error_images");
             if (!imgDir.exists()) {
                 imgDir.mkdirs();

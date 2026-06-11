@@ -83,11 +83,16 @@ public class UserController {
             return Result.error("文件为空");
         }
         try {
-            // 确保使用绝对路径（相对路径在 JAR 运行时会解析到 Tomcat 临时目录）
-            File dir = new File(uploadDir);
-            if (!dir.isAbsolute()) {
-                dir = new File(System.getProperty("user.dir"), uploadDir);
+            // 使用相对于项目的固定路径，确保无论从哪里启动都指向正确位置
+            String baseDir = new File(System.getProperty("user.dir")).getAbsolutePath();
+            // 如果不在 backend 目录下，尝试找到正确的目录
+            if (!baseDir.endsWith("backend")) {
+                File backendDir = new File(baseDir, "Code/backend");
+                if (backendDir.exists()) {
+                    baseDir = backendDir.getAbsolutePath();
+                }
             }
+            File dir = new File(baseDir, uploadDir);
             if (!dir.exists()) {
                 dir.mkdirs();
             }
