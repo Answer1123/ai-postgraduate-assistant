@@ -51,8 +51,10 @@ Code/
 │   │   │   │   ├── ErrorQuestionServiceImpl.java
 │   │   │   │   ├── DiagnosisServiceImpl.java
 │   │   │   │   ├── ExamPaperServiceImpl.java
-│   │   │   │   └── AnswerRecordServiceImpl.java
+│   │   │   │   ├── AnswerRecordServiceImpl.java
+│   │   │   │   └── WeChatServiceImpl.java     # 微信登录服务
 │   │   │   ├── AiService.java        # AI 服务接口
+│   │   │   ├── WeChatService.java    # 微信服务接口
 │   │   │   └── ...
 │   │   ├── mapper/                   # 数据访问层
 │   │   ├── entity/                   # 数据库实体
@@ -64,7 +66,7 @@ Code/
 │   │   └── AiPostgraduateApplication.java  # 启动类
 │   ├── src/main/resources/
 │   │   └── application.yml           # 应用配置文件
-│   ├── uploads/                      # 上传文件存储
+│   ├── uploads/                      # 上传文件存储（图片保存目录）
 │   │   ├── avatars/                  # 用户头像
 │   │   └── error_images/             # 错题图片
 │   ├── pom.xml                       # Maven 构建配置
@@ -72,12 +74,12 @@ Code/
 │
 ├── frontend/                         # 前端（微信小程序）
 │   ├── pages/                        # 页面组件
-│   │   ├── login/                    # 登录页面
+│   │   ├── login/                    # 登录页面（微信一键登录）
 │   │   ├── index/                    # 首页
 │   │   ├── errorQuestion/            # 错题管理页面
 │   │   ├── diagnosis/                # AI 诊断页面
 │   │   ├── examPaper/                # 试题生成与答题
-│   │   │   ├── index                 # 试题生成
+│   │   │   ├── index                 # 试题生成（学科选择）
 │   │   │   └── detail                # 答题页面
 │   │   ├── answerRecord/             # 答题记录
 │   │   │   ├── index                 # 记录列表
@@ -106,43 +108,43 @@ Code/
 
 ### 1. ✅ 用户认证模块
 
-- 账号密码登录，Token 身份校验
-- 登录状态持久化，未登录自动跳转
-- 接口权限拦截，数据横向隔离
+- **微信一键登录**：基于微信官方登录 API，使用 `openid` 实现用户唯一标识
+- **登录状态持久化**：Token 存储，未登录自动跳转登录页
+- **数据横向隔离**：用户只能访问自己的数据
 
 ### 2. 📝 错题管理模块
 
 - **拍照识别**：上传图片，调用千问视觉 AI 自动识别题目内容（支持多题同时识别）
 - **手动录入**：支持填写题干、错误答案、正确答案、做题备注
-- **学科分类**：支持数学、计算机网络、数据结构等多学科
+- **学科分类**：支持数学、计算机网络、数据结构、操作系统、计算机组成原理等多学科
 - **列表管理**：展示错题历史列表，支持单条删除
 
 ### 3. 🔍 AI 知识诊断模块
 
-- 综合分析错题（含错误答案）和答题记录
-- 按学科分类进行针对性诊断
-- 返回薄弱知识点和详细的 AI 分析报告
-- 历史诊断记录可查询
+- **综合分析**：结合错题（含错误答案）和答题记录进行深度分析
+- **学科隔离**：按学科分类进行针对性诊断，避免跨学科数据污染
+- **智能诊断报告**：返回薄弱知识点和详细的 AI 分析报告
+- **历史诊断记录**：支持查询历史诊断记录
 
 ### 4. 📄 个性化试题生成模块
 
-- 按学科和薄弱知识点生成对应试题
-- 支持**选择题、填空题、解答题**三种题型
-- 每种题型可独立配置题量
-- 试题以卡片形式呈现，选择题目选项为可点击按钮
+- **智能薄弱点提取**：优先使用诊断记录，其次分析错题数据，最后使用默认薄弱点
+- **学科隔离**：严格按所选学科生成试题，不会出现跨学科污染问题
+- **题型配置**：支持**选择题、填空题、解答题**三种题型，每种题型可独立配置题量
+- **卡片式呈现**：试题以卡片形式呈现，选择题目选项为可点击按钮
 
 ### 5. ✍️ 答题与自动批改模块
 
-- 选择题点击选项作答，填空/解答题文本输入
-- AI 自动批改评分，返回逐题解析
-- 答题结果持久化保存，同步至答题记录
-- 支持答题记录删除
+- **多种答题方式**：选择题点击选项作答，填空/解答题文本输入
+- **AI 自动批改**：智能评分，返回逐题详细解析
+- **结果持久化**：答题结果同步保存至答题记录
+- **记录管理**：支持答题记录删除
 
 ### 6. 👤 个人中心模块
 
-- 个人信息展示（头像、昵称）
-- 历史试题、答题记录、诊断记录查询入口
-- 退出登录
+- **个人信息展示**：头像、昵称展示与修改
+- **入口导航**：历史试题、答题记录、诊断记录查询入口
+- **退出登录**：清除登录状态
 
 ---
 
@@ -154,9 +156,11 @@ Code/
 | ---------------- | ------------- | -------- | --------------------------------------------------------------------------------------------- |
 | `user`           | User          | 用户信息 | id, openid, nickname, avatar                                                                  |
 | `error_question` | ErrorQuestion | 错题记录 | id, user_id, content, subject, question_type, wrong_answer, correct_answer, remark, image_url |
-| `diagnosis`      | Diagnosis     | 诊断记录 | id, user_id, weak_points, analysis                                                            |
+| `diagnosis`      | Diagnosis     | 诊断记录 | id, user_id, **subject**, weak_points, analysis                                               |
 | `exam_paper`     | ExamPaper     | 试卷记录 | id, user_id, title, content                                                                   |
 | `answer_record`  | AnswerRecord  | 答题记录 | id, user_id, paper_id, score, correct_count, wrong_count, ref_count, details                  |
+
+> **更新说明**：`diagnosis` 表新增 `subject` 字段，支持按学科隔离诊断记录，避免跨学科数据污染。
 
 ---
 
@@ -182,6 +186,7 @@ USE ai_postgraduate;
 # 3. 修改配置（application.yml）
 #    - 修改 MySQL 账号密码
 #    - 配置 AI API Key
+#    - 配置微信小程序 AppID 和 AppSecret
 
 # 4. 构建并启动
 cd backend
@@ -219,15 +224,29 @@ ai:
     model: qwen-vl-plus
 ```
 
+### 5. 微信小程序配置
+
+在 `application.yml` 中配置：
+
+```yaml
+wechat:
+  app-id: wx-your-app-id # 微信小程序 AppID
+  app-secret: your-app-secret # 微信小程序 AppSecret
+  code2session-url: https://api.weixin.qq.com/sns/jscode2session
+```
+
+> **获取方式**：登录 [微信公众平台](https://mp.weixin.qq.com/) → 开发 → 开发设置
+
 ---
 
 ## 🔗 API 接口一览
 
 | 模块 | 接口                        | 方法 | 说明         |
 | ---- | --------------------------- | ---- | ------------ |
-| 用户 | `/api/user/login`           | POST | 登录         |
+| 用户 | `/api/user/login`           | POST | 微信登录     |
 | 用户 | `/api/user/info`            | GET  | 获取用户信息 |
 | 用户 | `/api/user/logout`          | POST | 登出         |
+| 用户 | `/api/user/uploadAvatar`    | POST | 上传头像     |
 | 错题 | `/api/error/extract`        | POST | 图片识别题目 |
 | 错题 | `/api/error/add`            | POST | 添加错题     |
 | 错题 | `/api/error/list`           | GET  | 获取错题列表 |
@@ -246,19 +265,56 @@ ai:
 ## 📊 核心业务流程
 
 ```
-用户登录
+用户登录（微信一键登录，openid 唯一标识）
     ↓
-上传错题图片 → AI识别题目 → 保存错题
+上传错题图片 → AI识别题目 → 保存错题（按学科分类）
     ↓
-AI知识诊断（结合错题+答题记录）
+AI知识诊断（按学科隔离分析错题+答题记录）
     ↓
-生成个性化试题（选择学科+题型配置）
+生成个性化试题（智能薄弱点提取：诊断→错题→默认）
     ↓
 在线答题（选择题点击/填空解答题输入）
     ↓
 提交答案 → AI自动批改 → 显示得分与解析
     ↓
 答题结果同步至答题记录 → 反馈到下次诊断
+```
+
+---
+
+## 🔧 关键技术实现
+
+### 1. 微信登录流程
+
+```
+前端 wx.login() 获取临时 code
+        ↓
+后端调用微信 jscode2session API 获取 openid
+        ↓
+用 openid 查询/创建用户（同一微信号 openid 不变）
+        ↓
+返回登录成功（Token）
+```
+
+### 2. 学科隔离机制
+
+```
+用户选择学科 → 查询该学科的诊断记录/错题 → 生成针对性试题
+                          ↓
+                     数据完全隔离
+                          ↓
+                 数学试题只看数学数据
+                 408试题只看408数据
+```
+
+### 3. 智能薄弱点提取优先级
+
+```
+1. 查询该学科最新诊断记录 → 使用诊断薄弱点
+        ↓
+2. 查询该学科错题 → AI分析错题提取薄弱点
+        ↓
+3. 使用默认薄弱点（如"数学基础知识"）
 ```
 
 ---
@@ -284,6 +340,7 @@ AI知识诊断（结合错题+答题记录）
 - **后端启动类**：`AiPostgraduateApplication.java`
 - **API 文档**：启动后端后访问 `http://localhost:8080/swagger-ui.html`
 - **前端入口**：`frontend/app.js`
+- **图片上传路径**：`backend/uploads/`（头像：`avatars/`，错题图片：`error_images/`）
 
 ---
 
