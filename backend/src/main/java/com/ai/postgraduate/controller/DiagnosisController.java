@@ -77,6 +77,7 @@ public class DiagnosisController {
         // 保存诊断记录
         Diagnosis diagnosis = new Diagnosis();
         diagnosis.setUserId(userId);
+        diagnosis.setSubject(subject);
         diagnosis.setWeakPoints(weakPointsStr);
         diagnosis.setAnalysis(analysis);
         diagnosisService.save(diagnosis);

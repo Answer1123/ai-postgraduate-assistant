@@ -36,6 +36,12 @@ springdoc:
     enabled: true
     path: /swagger-ui.html
 
+# 微信小程序配置
+wechat:
+  app-id: wx605652467d8a80ba
+  app-secret: 96c3435880bbdda2bccbe2338a9d7b2b
+  code2session-url: https://api.weixin.qq.com/sns/jscode2session
+
 # AI 大模型配置
 ai:
   deepseek:

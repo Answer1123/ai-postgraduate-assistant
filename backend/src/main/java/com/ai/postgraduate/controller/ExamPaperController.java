@@ -1,8 +1,12 @@
 package com.ai.postgraduate.controller;
 
 import com.ai.postgraduate.common.Result;
+import com.ai.postgraduate.entity.Diagnosis;
+import com.ai.postgraduate.entity.ErrorQuestion;
 import com.ai.postgraduate.entity.ExamPaper;
 import com.ai.postgraduate.service.AiService;
+import com.ai.postgraduate.service.DiagnosisService;
+import com.ai.postgraduate.service.ErrorQuestionService;
 import com.ai.postgraduate.service.ExamPaperService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,6 +28,12 @@ public class ExamPaperController {
     @Autowired
     private AiService aiService;
 
+    @Autowired
+    private DiagnosisService diagnosisService;
+
+    @Autowired
+    private ErrorQuestionService errorQuestionService;
+
     @SuppressWarnings("unchecked")
     @Operation(summary = "生成个性化考研试题")
     @PostMapping("/generate")
@@ -42,8 +52,8 @@ public class ExamPaperController {
             questionTypes.put("解答题", 2);
         }
 
-        // 直接使用学科名作为薄弱点，避免上一次诊断的薄弱点跨学科污染
-        String weakPoints = subject + "基础知识";
+        // ===== 智能薄弱点提取（关键修改）=====
+        String weakPoints = getSmartWeakPoints(userId, subject);
 
         // 调用 AI 生成试题
         Map<String, Object> paperData = aiService.generatePaper(subject, weakPoints, questionTypes);
@@ -61,6 +71,42 @@ public class ExamPaperController {
         data.put("content", paper.getContent());
         data.put("questionsRaw", paperData.get("questionsRaw"));
         return Result.success(data);
+    }
+
+    /**
+     * 智能获取薄弱点：优先使用诊断记录，其次使用错题，最后使用默认值
+     */
+    private String getSmartWeakPoints(Long userId, String subject) {
+        // 1. 先查询该用户该学科的最新诊断记录
+        Diagnosis latestDiagnosis = diagnosisService.lambdaQuery()
+                .eq(Diagnosis::getUserId, userId)
+                .eq(Diagnosis::getSubject, subject)
+                .orderByDesc(Diagnosis::getCreateTime)
+                .last("LIMIT 1")
+                .one();
+
+        if (latestDiagnosis != null && latestDiagnosis.getWeakPoints() != null
+                && !latestDiagnosis.getWeakPoints().isEmpty()) {
+            return latestDiagnosis.getWeakPoints();
+        }
+
+        // 2. 没有诊断记录，查询该学科的错题并进行临时诊断
+        List<ErrorQuestion> errors = errorQuestionService.lambdaQuery()
+                .eq(ErrorQuestion::getUserId, userId)
+                .eq(ErrorQuestion::getSubject, subject)
+                .list();
+
+        if (!errors.isEmpty()) {
+            Map<String, Object> tempDiag = aiService.diagnose(errors, null, subject);
+            String tempWeakPoints = (String) tempDiag.get("weakPoints");
+            if (tempWeakPoints != null && !tempWeakPoints.isEmpty()
+                    && !"暂无数据".equals(tempWeakPoints)) {
+                return tempWeakPoints;
+            }
+        }
+
+        // 3. 都没有数据，使用默认值
+        return subject + "基础知识";
     }
 
     @Operation(summary = "获取试题列表")
